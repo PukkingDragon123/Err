@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>MASTER OF PUPPETS — Marionette of Flame</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Metal+Mania&family=Oswald:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Main game canvas -->
+    <canvas id="scene"></canvas>
+
+    <!-- Heads-up display -->
+    <div id="hud">
+      <div class="hud-block">
+        <div class="hud-label">SCORE</div>
+        <div id="score" class="hud-value">0</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-label">COMBO</div>
+        <div id="combo" class="hud-value">0</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-label">MULT</div>
+        <div id="mult" class="hud-value">x1</div>
+      </div>
+      <div class="hud-block">
+        <div class="hud-label">WAVE</div>
+        <div id="level" class="hud-value">1</div>
+      </div>
+    </div>
+
+    <!-- Webcam preview + hand skeleton overlay -->
+    <div id="camWrap" title="Your camera — raise a hand to take the strings">
+      <video id="cam" playsinline muted></video>
+      <canvas id="camOverlay" width="240" height="180"></canvas>
+      <div id="controlMode" class="cam-mode">—</div>
+    </div>
+
+    <!-- Bottom control bar -->
+    <div id="controls">
+      <button id="muteBtn" class="ctl" title="Mute (M)">🔊</button>
+      <input id="volume" class="vol" type="range" min="0" max="1" step="0.01" value="0.7" title="Volume" />
+      <button id="loadSong" class="ctl">🎵 Load Song</button>
+      <button id="useSynthBtn" class="ctl">🎸 Synth Riff</button>
+      <span id="songName" class="song-name">Synth riff (original)</span>
+      <input id="songFile" type="file" accept="audio/*" hidden />
+    </div>
+
+    <div id="status" class="status">Press START to take the strings.</div>
+
+    <!-- Start / title overlay -->
+    <div id="overlay">
+      <div class="overlay-inner">
+        <h1 class="title">MASTER<span class="of">of</span>PUPPETS</h1>
+        <p class="subtitle">MARIONETTE OF FLAME</p>
+        <ul class="how">
+          <li>🖐️ <b>Raise your hand</b> to the camera — it becomes the control bar.</li>
+          <li>Move your hand to <b>dance the puppet</b>; spread thumb &amp; pinky to fling its arms.</li>
+          <li>Swing the puppet's hands &amp; feet into the <b>rising flaming skulls</b> to smash them.</li>
+          <li>👌 <b>Pinch</b> (thumb + index) to unleash an <b>INFERNO blast</b>.</li>
+          <li>No camera? <b>Mouse / touch</b> works too — click to blast.</li>
+        </ul>
+        <button id="startBtn" class="start-btn">START &nbsp;▸</button>
+        <p class="legal">
+          Unofficial fan tribute. The audio of Metallica's "Master of Puppets"
+          is <b>not</b> included (it's copyrighted) — an original thrash riff is
+          synthesized live. Load your own legally‑owned copy with “Load Song”.
+        </p>
+      </div>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

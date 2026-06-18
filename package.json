@@ -1,0 +1,13 @@
+{
+  "name": "master-of-puppets-marionette-of-flame",
+  "version": "1.0.0",
+  "description": "A webcam hand-tracking marionette game with a rock/fire/hell theme, inspired by Metallica's 'Master of Puppets'.",
+  "type": "module",
+  "scripts": {
+    "start": "node serve.mjs",
+    "serve": "node serve.mjs"
+  },
+  "keywords": ["game", "webcam", "hand-tracking", "mediapipe", "canvas", "marionette", "metal"],
+  "license": "MIT",
+  "private": true
+}

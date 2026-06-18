@@ -1,0 +1,264 @@
+:root {
+  --fire: #ff7a18;
+  --fire-bright: #ffd27f;
+  --blood: #b01818;
+  --char: #160a08;
+  --ash: #c9b8a8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  color: var(--ash);
+  font-family: "Oswald", "Impact", system-ui, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  display: block;
+  cursor: crosshair;
+}
+
+/* ---- HUD ---- */
+#hud {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 26px;
+  padding: 10px 22px;
+  background: linear-gradient(180deg, rgba(20, 6, 4, 0.7), rgba(20, 6, 4, 0.25));
+  border: 1px solid rgba(255, 120, 40, 0.35);
+  border-radius: 10px;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 0 30px rgba(255, 90, 20, 0.25);
+  z-index: 5;
+  pointer-events: none;
+}
+.hud-block {
+  text-align: center;
+  min-width: 64px;
+}
+.hud-label {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #ff9c5a;
+  opacity: 0.85;
+}
+.hud-value {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff0db;
+  text-shadow: 0 0 12px rgba(255, 120, 30, 0.9), 0 0 3px #fff;
+}
+
+/* ---- Webcam preview ---- */
+#camWrap {
+  position: fixed;
+  right: 14px;
+  bottom: 64px;
+  width: 240px;
+  height: 180px;
+  border: 2px solid rgba(255, 120, 40, 0.6);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 26px rgba(255, 70, 10, 0.45);
+  z-index: 6;
+  background: #0a0303;
+}
+#cam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1); /* selfie mirror */
+}
+#camOverlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.cam-mode {
+  position: absolute;
+  left: 6px;
+  bottom: 4px;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #ffd27f;
+  text-shadow: 0 0 6px #000;
+}
+
+/* ---- Bottom controls ---- */
+#controls {
+  position: fixed;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: rgba(15, 5, 4, 0.7);
+  border: 1px solid rgba(255, 120, 40, 0.3);
+  border-radius: 10px;
+  backdrop-filter: blur(3px);
+  z-index: 6;
+  max-width: 92vw;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.ctl {
+  font-family: inherit;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #ffe9c0;
+  background: linear-gradient(180deg, #5a1408, #2a0a06);
+  border: 1px solid rgba(255, 140, 60, 0.5);
+  border-radius: 8px;
+  padding: 7px 12px;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.15s ease;
+}
+.ctl:hover {
+  box-shadow: 0 0 16px rgba(255, 110, 30, 0.7);
+  transform: translateY(-1px);
+}
+.ctl:active {
+  transform: translateY(1px);
+}
+.vol {
+  accent-color: var(--fire);
+  width: 90px;
+}
+.song-name {
+  font-size: 12px;
+  color: #ffb784;
+  max-width: 220px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.status {
+  position: fixed;
+  left: 14px;
+  bottom: 16px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #ffb784;
+  text-shadow: 0 0 8px #000;
+  z-index: 6;
+  max-width: 40vw;
+}
+
+/* ---- Title overlay ---- */
+#overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 120%, #5a1206 0%, #1a0604 45%, #050202 100%);
+  transition: opacity 0.6s ease;
+}
+#overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.overlay-inner {
+  text-align: center;
+  max-width: 680px;
+  padding: 24px;
+}
+.title {
+  font-family: "Metal Mania", "Impact", fantasy;
+  font-size: clamp(44px, 9vw, 104px);
+  line-height: 0.9;
+  letter-spacing: 2px;
+  color: #ffd27f;
+  text-shadow: 0 0 18px #ff5a14, 0 0 60px #ff2a00, 0 3px 0 #7a1a05;
+  animation: flicker 3.5s infinite;
+}
+.title .of {
+  display: inline-block;
+  margin: 0 10px;
+  font-size: 0.45em;
+  color: #ff7a18;
+  transform: translateY(-0.4em);
+}
+.subtitle {
+  margin-top: 4px;
+  font-size: clamp(14px, 2.5vw, 22px);
+  letter-spacing: 8px;
+  color: #ff9c5a;
+}
+.how {
+  list-style: none;
+  margin: 26px auto;
+  max-width: 540px;
+  text-align: left;
+  line-height: 1.9;
+  font-size: 16px;
+  color: #f0d8c0;
+}
+.how b {
+  color: #ffd27f;
+}
+.start-btn {
+  font-family: "Metal Mania", "Impact", fantasy;
+  font-size: 32px;
+  letter-spacing: 3px;
+  color: #fff3e0;
+  background: linear-gradient(180deg, #ff6a18, #a01406);
+  border: 2px solid #ffb877;
+  border-radius: 12px;
+  padding: 12px 44px;
+  cursor: pointer;
+  box-shadow: 0 0 40px rgba(255, 90, 20, 0.7);
+  animation: pulse 1.6s infinite;
+}
+.start-btn:hover {
+  transform: scale(1.04);
+}
+.legal {
+  margin-top: 24px;
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #b98a72;
+  opacity: 0.85;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 1; }
+  50% { opacity: 0.82; }
+  52% { opacity: 1; }
+  70% { opacity: 0.9; }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 30px rgba(255, 90, 20, 0.5); }
+  50% { box-shadow: 0 0 60px rgba(255, 120, 30, 0.95); }
+}
+
+@media (max-width: 640px) {
+  #camWrap { width: 150px; height: 112px; bottom: 70px; }
+  #hud { gap: 14px; padding: 8px 12px; }
+  .hud-value { font-size: 22px; }
+  .status { display: none; }
+}
